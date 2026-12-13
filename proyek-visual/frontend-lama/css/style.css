@@ -1,0 +1,60 @@
+/* Warna dan ukuran dasar; ubah di sini kalau mau ganti tema */
+:root{--bg:#EEF4F2;--kartu:#fff;--ink:#16302F;--redup:#587070;--garis:#C9D9D5;--tanah:#CFE0DA;--aksen:#2F7F79;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0C1E1F;--kartu:#132C2D;--ink:#E3EFEC;--redup:#95ADAB;--garis:#264545;--tanah:#17393A;--aksen:#4DB3AA;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 "Bricolage Grotesque",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.halaman{max-width:980px;margin:0 auto;padding:36px 18px 56px}
+h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.1;margin:0 0 22px;letter-spacing:-.02em;max-width:16ch}
+.sr{position:absolute;left:-9999px}
+.form{display:flex;gap:10px;flex-wrap:wrap}
+textarea{flex:1 1 320px;border:1px solid var(--garis);border-radius:14px;background:var(--kartu);color:var(--ink);font:inherit;padding:12px 14px;resize:vertical}
+button{font:inherit;cursor:pointer}
+#kirim{background:var(--aksen);color:#fff;border:0;border-radius:14px;padding:0 26px;font-weight:700;min-height:52px}
+#kirim:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid var(--aksen);outline-offset:3px}
+.contoh{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.contoh button{background:none;border:1px solid var(--garis);border-radius:99px;padding:4px 14px;color:var(--redup);font-size:.88rem}
+.panggung{margin-top:18px;background:var(--kartu);border:1px solid var(--garis);border-radius:22px;padding:6px;overflow:hidden}
+.panggung svg{width:100%;height:auto;display:block}
+.panggung text{font:700 15px "Bricolage Grotesque",system-ui,sans-serif;fill:#fff}
+.tanah{fill:var(--tanah)}
+.dinding{fill:var(--bg);stroke:var(--garis);stroke-width:2}
+.pintu{fill:var(--ink);opacity:.82}
+.hasil{margin-top:16px;min-height:3.4em;font-size:1.25rem}
+.hasil b{font-weight:800}
+.detail{margin-top:10px;color:var(--redup);font-size:.92rem}
+.baris{display:grid;grid-template-columns:150px 1fr 48px;gap:10px;align-items:center;margin:6px 0}
+.baris i{display:block;height:12px;border-radius:6px}
+@media(max-width:520px){.baris{grid-template-columns:104px 1fr 44px;font-size:.84rem}}
+
+/* ---- pasien ---- */
+#pasien{transition:transform 2.2s cubic-bezier(.45,.05,.4,1)}
+#pasien .badan{transition:opacity .45s,transform .45s;transform-box:fill-box;transform-origin:50% 100%}
+#pasien.masuk .badan{opacity:0;transform:scale(.4)}
+#pasien .nafas{animation:nafas 3s ease-in-out infinite}
+.kaki,.lengan{transform-box:fill-box;transform-origin:50% 0}
+#pasien.jalan .nafas{animation:none}
+#pasien.jalan .kiri{animation:ayun .55s ease-in-out infinite alternate}
+#pasien.jalan .kanan{animation:ayun .55s ease-in-out infinite alternate-reverse}
+@keyframes ayun{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}
+@keyframes nafas{50%{transform:translateY(-2px)}}
+
+/* ---- reaksi loket saat didatangi ---- */
+.jarum{transform-box:fill-box;transform-origin:50% 100%}
+.aktif .jarum{animation:putar 1.6s linear infinite}
+@keyframes putar{to{transform:rotate(360deg)}}
+.centang{stroke-dasharray:40;stroke-dashoffset:40}
+.aktif .centang{animation:gambar .8s .2s forwards}
+@keyframes gambar{to{stroke-dashoffset:0}}
+.aktif .pil{animation:lompat .7s ease-in-out infinite alternate}
+.aktif .pil:nth-child(2){animation-delay:.18s}.aktif .pil:nth-child(3){animation-delay:.36s}
+@keyframes lompat{to{transform:translateY(-12px)}}
+.aktif .koin{animation:geser 1s ease-in-out infinite alternate}
+@keyframes geser{to{transform:translate(-26px,8px)}}
+.aktif .lampu{animation:kedip .9s steps(2) infinite}
+.aktif .lampu:nth-child(even){animation-delay:.45s}
+@keyframes kedip{50%{opacity:.25}}
+.loket{transition:transform .4s}
+.aktif .loket{transform:translateY(-6px)}
+.loket{transform-box:fill-box}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}

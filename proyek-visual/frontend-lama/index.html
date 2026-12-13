@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ke Loket Mana?</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="halaman">
+  <h1>Ke loket mana pasien ini pergi?</h1>
+  <form id="form" class="form">
+    <label for="teks" class="sr">Pertanyaan pasien</label>
+    <textarea id="teks" rows="2" placeholder="Tulis pertanyaan, mis. jadwal dokter anak hari sabtu jam berapa?"></textarea>
+    <button type="submit" id="kirim">Antar pasien</button>
+  </form>
+  <div class="contoh" id="contoh"></div>
+  <div id="panggung" class="panggung" role="img" aria-label="Pasien berjalan menuju loket sesuai hasil klasifikasi"></div>
+  <section class="hasil" id="hasil" aria-live="polite"></section>
+  <details class="detail"><summary>Lihat detail probabilitas</summary><div id="detail"></div></details>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

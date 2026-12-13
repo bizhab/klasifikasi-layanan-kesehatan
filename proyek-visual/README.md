@@ -10,10 +10,11 @@ Aplikasi web interaktif untuk Projek Final NLP Kelompok 2 (UIN Alauddin Makassar
 
 **Alasan pemilihan Konsep 1**: Paling selaras dengan identitas asli aplikasi "Lima Loket", membedakan antarmuka dari tampilan dashboard SaaS generik, menjaga fokus pengguna pada alur triase pasien dari kalimat mentah hingga loket tujuan, serta tetap ringkas dan terbaca rapi dari layar ponsel 360px hingga desktop.
 
-## Perubahan tampilan
+## Tampilan
 
-Tampilan dirombak ke konsep **Pos Layanan Klinik & Papan Penunjuk Pasien** dengan ruang kosong lega, grid asimetris, tipografi *Space Grotesk* + *DM Sans*, dan palet kabut klinis `#F2F6F8` / `#0C151B` beraksen teal `#0B7A75`.
-Setiap bagian dibatasi satu judul singkat dan satu kalimat pengantar, sementara rincian teknis dipindahkan ke panel tertutup *"Lihat detail"* sehingga pengguna langsung melihat angka utama dan lima ilustrasi SVG animasi per kategori layanan.
+Antarmuka memakai tema terang bergaya kartun datar bergaris tepi tebal dengan adegan **pasien berjalan menuju loket**: pasien berangkat dari sisi kiri, berpikir sejenak, berjalan ke loket hasil prediksi, pintu terbuka, lalu pasien masuk dan loket beranimasi.
+Di bawah panggung tampil dua kartu utama: **Tahap pembersihan teks** (7 tahap preprocessing live dari backend) dan **Probabilitas tiap loket** lengkap dengan nama model utama (`Logistic Regression + TF-IDF`) serta tabel perbandingan 4 model.
+Antarmuka versi sebelumnya disimpan utuh di `frontend-lama/` sebagai cadangan.
 
 ## Cara Menjalankan
 

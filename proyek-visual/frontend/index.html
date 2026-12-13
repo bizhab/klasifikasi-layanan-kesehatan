@@ -1,132 +1,38 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="light">
+<html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lima Loket — Pengarah Pertanyaan Layanan Kesehatan</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/tokens.css">
-  <link rel="stylesheet" href="/css/base.css">
-  <link rel="stylesheet" href="/css/animations.css">
-  <link rel="stylesheet" href="/css/components.css">
-  <link rel="stylesheet" href="/css/insights.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ke Loket Mana?</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=Chivo+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a class="skip-link" href="#ruang-triase">Langsung ke ruang pertanyaan</a>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
-          </svg>
-        </span>
-        <div>
-          <h1 class="brand-title">Lima Loket</h1>
-          <p class="brand-sub">Pos triase pertanyaan pasien</p>
-        </div>
-      </div>
-      <div class="header-actions">
-        <span id="model-status-pill" class="status-pill" aria-live="polite">Memeriksa model...</span>
-        <button id="theme-toggle" type="button" class="theme-btn" aria-pressed="false" aria-label="Ganti mode warna terang atau gelap">
-          <span id="theme-label">Mode Gelap</span>
-        </button>
-      </div>
-    </div>
+<main class="halaman">
+  <header class="atas">
+    <h1>Ke loket mana pasien ini pergi?</h1>
+    <p>Tulis pertanyaan pasien, lalu lihat ke mana ia diarahkan.</p>
   </header>
 
-  <main class="container main-flow">
-    <section id="ruang-triase" aria-labelledby="triase-heading">
-      <div class="section-head">
-        <h2 id="triase-heading">Antar pertanyaan ke layanan yang tepat</h2>
-        <p>Ketik keluhan pasien untuk langsung diarahkan ke salah satu dari lima loket.</p>
-      </div>
+  <form id="form" class="form">
+    <label for="teks" class="sr">Pertanyaan pasien</label>
+    <textarea id="teks" rows="2" placeholder="Contoh: jadwal dokter anak hari sabtu jam berapa?"></textarea>
+    <button type="submit" id="kirim">Antar pasien</button>
+  </form>
+  <div class="contoh" id="contoh"></div>
 
-      <div class="triage-grid">
-        <div class="surface-card">
-          <form id="triage-form" novalidate>
-            <label class="field-label" for="question-input">Pertanyaan pasien</label>
-            <textarea id="question-input" rows="3" placeholder="Contoh: jadwal praktek dokter anak hari sabtu jam berapa?"></textarea>
-            <div class="examples-wrap">
-              <span class="examples-hint">Contoh cepat:</span>
-              <div id="example-buttons" class="examples-wrap" style="margin-top:0;" role="group" aria-label="Lima contoh pertanyaan cepat"></div>
-            </div>
-            <div class="form-actions">
-              <button id="predict-btn" type="submit" class="btn-primary">Antar ke loket</button>
-              <button id="clear-btn" type="button" class="btn-ghost">Bersihkan</button>
-            </div>
-          </form>
-          <div id="form-feedback" class="feedback-box" role="status" aria-live="polite" hidden></div>
-        </div>
+  <div id="panggung" class="panggung" role="img" aria-label="Pasien berjalan menuju loket sesuai hasil klasifikasi"></div>
+  <p class="hasil" id="hasil" aria-live="polite">Pilih contoh atau tulis pertanyaan di atas.</p>
 
-        <div id="prediction-panel" class="surface-card" aria-live="polite"></div>
-      </div>
+  <div class="dua">
+    <section class="kartu"><h2>Tahap pembersihan teks</h2><ol class="tahap" id="tahap"><li class="kosong">Belum ada teks.</li></ol></section>
+    <section class="kartu">
+      <h2>Probabilitas tiap loket</h2>
+      <div id="detail"><p class="kosong">Belum ada prediksi.</p></div>
+      <div id="pembanding" class="pembanding"></div>
     </section>
-
-    <section id="preprocess-section" class="surface-card" aria-labelledby="preprocess-heading">
-      <div class="section-head">
-        <h3 id="preprocess-heading">Bagaimana kalimat dibersihkan?</h3>
-        <p>Kata penting disaring dari kalimatmu sebelum masuk ke tahap penilaian.</p>
-      </div>
-      <div id="preprocess-steps"></div>
-    </section>
-
-    <section id="metrics-section" class="surface-card" aria-labelledby="metrics-heading">
-      <div class="section-split">
-        <div class="section-head">
-          <h3 id="metrics-heading">Seberapa akurat model mengantar?</h3>
-          <p>Evaluasi murni seribu pertanyaan uji dari tiga metode fitur berbeda.</p>
-        </div>
-        <div class="segmented" role="group" aria-label="Pilih ukuran evaluasi">
-          <button type="button" class="seg-btn active" data-metric="accuracy" aria-pressed="true">Accuracy</button>
-          <button type="button" class="seg-btn" data-metric="macro_f1" aria-pressed="false">Macro F1</button>
-        </div>
-      </div>
-      <div id="metrics-chart"></div>
-    </section>
-
-    <section id="confusion-section" class="surface-card" aria-labelledby="confusion-heading">
-      <div class="section-split">
-        <div class="section-head">
-          <h3 id="confusion-heading">Ke mana pertanyaan sering tertukar?</h3>
-          <p>Klik salah satu kategori untuk melihat arah dua ratus pertanyaannya.</p>
-        </div>
-        <div id="cm-model-tabs" class="segmented" role="group" aria-label="Pilih model matriks">
-          <button type="button" class="seg-btn active" data-cm="lr" aria-pressed="true">Logistic Regression</button>
-          <button type="button" class="seg-btn" data-cm="svm" aria-pressed="false">SVM</button>
-          <button type="button" class="seg-btn" data-cm="nb" aria-pressed="false">Naive Bayes</button>
-        </div>
-      </div>
-      <div id="confusion-container"></div>
-    </section>
-
-    <section id="errors-section" class="surface-card" aria-labelledby="errors-heading">
-      <div class="section-head">
-        <h3 id="errors-heading">Pertanyaan yang paling sering membingungkan</h3>
-        <p id="errors-summary">Sebagian kecil keluhan memiliki kata kunci yang muncul di dua layanan sekaligus.</p>
-      </div>
-      <div id="errors-grid"></div>
-    </section>
-
-    <section id="pca-section" class="surface-card" aria-labelledby="pca-heading">
-      <div class="section-head">
-        <h3 id="pca-heading">Kata mana yang maknanya berdekatan?</h3>
-        <p>Posisi kata pada peta menunjukkan kedekatan makna dalam ruang kosakata layanan.</p>
-      </div>
-      <div id="pca-container"></div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>Muh. Habib Fahrezy — Kelompok 2, UIN Alauddin Makassar</p>
-      <p>Projek Final NLP · Klasifikasi Pertanyaan Layanan Kesehatan</p>
-    </div>
-  </footer>
-
-  <script type="module" src="/js/main.js"></script>
+  </div>
+</main>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>

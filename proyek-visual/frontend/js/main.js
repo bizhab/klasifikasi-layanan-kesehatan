@@ -1,80 +1,89 @@
-// Pengendali utama halaman: menginisialisasi tema, form triase, preprocessing live, dan data analitik.
-import { fetchErrors, fetchHealth, fetchMetrics, fetchPca, postPredict } from "./api.js";
-import { setupConfusionMatrix } from "./components/confusionMatrix.js";
-import { renderErrorCards } from "./components/errorCards.js";
-import { setupMetricsChart } from "./components/metricsChart.js";
-import { renderPcaMap } from "./components/pcaMap.js";
-import { renderEmptyPrediction, renderPredictionResult } from "./components/predictionResult.js";
-import { createPreprocessViewer } from "./components/preprocessSteps.js";
-import { setupTriageForm } from "./components/triageForm.js";
-import { initTheme } from "./state.js";
+// Pintu masuk: menghubungkan form, API, panggung pasien, dan kartu analisis.
+import { CONTOH, LOKET } from './config.js';
+import { prediksi, proses, modeDemo } from './api.js';
+import { siapkanPanggung, antarKe, pasienBingung, pikir, sembunyikanGelembung } from './panggung.js';
 
-async function bootstrap() {
-  initTheme(document.getElementById("theme-toggle"), document.getElementById("theme-label"));
+const $ = id => document.getElementById(id);
+const aman = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+siapkanPanggung($('panggung'));
 
-  const statusPill = document.getElementById("model-status-pill");
-  const predictionPanel = document.getElementById("prediction-panel");
-  const preprocessViewer = createPreprocessViewer(document.getElementById("preprocess-steps"));
-  renderEmptyPrediction(predictionPanel);
+$('contoh').innerHTML = CONTOH.map(c => `<button type="button">${aman(c)}</button>`).join('');
+$('contoh').onclick = e => {
+  if (e.target.tagName !== 'BUTTON') return;
+  $('teks').value = e.target.textContent;
+  $('form').requestSubmit();
+};
+$('teks').addEventListener('input', () => sembunyikanGelembung());
 
-  let contohList = [
-    "jadwal praktek dokter anak hari sabtu jam berapa?",
-    "kapan jadwal tebus resep obat kronis bpjs di apotek",
-    "iuran bpjs dibayar tanggal berapa setiap bulan?",
-    "mau daftar online tapi kode verifikasi tidak masuk",
-    "jam besuk ruang rawat inap kapan?",
-  ];
-
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const teks = $('teks').value.trim();
+  if (!teks) { $('hasil').className = 'hasil'; $('hasil').textContent = 'Tulis pertanyaannya dulu ya.'; return; }
+  sembunyikanGelembung();
+  $('kirim').disabled = true;
+  $('hasil').className = 'hasil';
+  $('hasil').textContent = 'Pasien sedang berpikir...';
+  pikir(true);
   try {
-    const health = await fetchHealth();
-    contohList = health.contoh || contohList;
-    statusPill.textContent = health.model_tersedia ? "Model Siap" : "Model Belum Ada";
-    statusPill.className = `status-pill ${health.model_tersedia ? "ready" : "missing"}`;
-    if (!health.model_tersedia) statusPill.title = health.pesan;
-  } catch {
-    statusPill.textContent = "Server Offline";
-    statusPill.className = "status-pill missing";
-  }
+    const [hasil, tahap] = await Promise.all([prediksi(teks), proses(teks)]);
+    pikir(false);
+    tampilTahap(tahap);
+    if (!hasil.valid) {
+      tampilPeringatan(hasil.alasan);
+      await pasienBingung(hasil.alasan);
+    } else {
+      tampilHasil(hasil);
+      tampilProbabilitas(hasil.probabilitas);
+      tampilPembanding(hasil.pembanding);
+      await antarKe(hasil.kategori);
+    }
+  } catch (err) {
+    pikir(false);
+    $('hasil').className = 'hasil';
+    $('hasil').textContent = 'Gagal: ' + err.message;
+  } finally { $('kirim').disabled = false; }
+});
 
-  let formCtrl = null;
-  formCtrl = setupTriageForm({
-    contohList,
-    onInputChange: (teks) => {
-      preprocessViewer.update(teks);
-      if (!teks.trim()) renderEmptyPrediction(predictionPanel);
-    },
-    onSubmit: async (teks) => {
-      try {
-        const hasil = await postPredict(teks);
-        renderPredictionResult(predictionPanel, hasil);
-      } catch (err) {
-        const tipe = err.status === 422 || err.status === 400 ? "warn" : "error";
-        formCtrl.showFeedback(err.message, tipe);
-      }
-    },
-  });
-
-  setupConfusionMatrix(document.getElementById("confusion-container"));
-
-  const [metricsRes, errorsRes, pcaRes] = await Promise.allSettled([
-    fetchMetrics(),
-    fetchErrors(),
-    fetchPca(),
-  ]);
-
-  if (metricsRes.status === "fulfilled") {
-    setupMetricsChart(document.getElementById("metrics-chart"), metricsRes.value);
-  }
-  if (errorsRes.status === "fulfilled") {
-    renderErrorCards(
-      document.getElementById("errors-grid"),
-      document.getElementById("errors-summary"),
-      errorsRes.value
-    );
-  }
-  if (pcaRes.status === "fulfilled") {
-    renderPcaMap(document.getElementById("pca-container"), pcaRes.value);
-  }
+function tampilPeringatan(alasan) {
+  $('hasil').className = 'hasil hasil-peringatan';
+  $('hasil').textContent = alasan === 'tidak_bermakna'
+    ? 'Apakah anda sekarang baik-baik saja?'
+    : 'Maaf, kalimatnya belum bisa kupahami. Coba tulis ulang pertanyaannya ya.';
+  $('detail').innerHTML = '<p class="kosong">Tidak ditampilkan karena teks belum bisa dipahami.</p>';
+  $('pembanding').innerHTML = '';
 }
 
-bootstrap();
+function tampilHasil({ kategori, probabilitas }) {
+  const p = probabilitas[kategori];
+  const sumber = modeDemo ? 'mode demo' : 'Logistic Regression + TF-IDF';
+  $('hasil').className = 'hasil';
+  $('hasil').innerHTML = `Menuju loket <b>${aman(kategori)}</b>${p ? ` (${(p * 100).toFixed(0)}%)` : ''} <small class="model-utama">· ${sumber}</small>`;
+}
+
+function tampilTahap(tahap) {
+  if (!tahap?.length) { $('tahap').innerHTML = '<li class="kosong">Tahapan belum tersedia dari server.</li>'; return; }
+  $('tahap').innerHTML = tahap.map((t, i) => {
+    if (t.dilewati) return `<li class="kosong tahap-dilewati"><b>${aman(t.nama)}</b>: ${aman(t.hasil)}</li>`;
+    const chips = t.chip?.length
+      ? `<div class="chip-list">${t.chip.map(c => `<span class="chip-bobot">${aman(c.kata)} <small>${Number(c.bobot).toFixed(2)}</small></span>`).join('')}</div>`
+      : '';
+    return `<li><span class="no">${i + 1}</span><div><b>${aman(t.nama)}</b><code>${aman(t.hasil)}</code>${chips}</div></li>`;
+  }).join('');
+}
+
+function tampilProbabilitas(proba) {
+  $('detail').innerHTML = LOKET.map(l => {
+    const v = (proba[l.nama] ?? 0) * 100;
+    return `<div class="baris"><span>${l.singkat}</span><span class="bar"><i style="width:${v}%;background:${l.warna}"></i></span><b>${v.toFixed(0)}%</b></div>`;
+  }).join('');
+}
+
+function tampilPembanding(pembanding) {
+  if (!pembanding?.length) { $('pembanding').innerHTML = ''; return; }
+  const warnaMap = Object.fromEntries(LOKET.map(l => [l.nama, l.warna]));
+  const baris = pembanding.map(row => {
+    const warna = warnaMap[row.prediksi] || 'var(--aksen)';
+    return `<tr><td>${aman(row.model)}</td><td><span class="lencana-model" style="background:${warna}">${aman(row.prediksi)}</span></td></tr>`;
+  }).join('');
+  $('pembanding').innerHTML = `<h3>Perbandingan model</h3><table class="tabel-model"><thead><tr><th>Model</th><th>Prediksi</th></tr></thead><tbody>${baris}</tbody></table>`;
+}

@@ -34,6 +34,17 @@ KATA_TARGET_PCA = [
     "bayar", "biaya", "daftar", "antri", "rumah", "sakit", "rujuk",
 ]
 
+# Ambang heuristik pengaman input agar teks acak/simbol tidak masuk ke klasifikasi.
+VALIDASI_AMBANG = {
+    "min_huruf_tanpa_vokal": 5,
+    "rasio_vokal_min": 0.20,
+    "rasio_vokal_maks": 0.70,
+    "dominasi_karakter_maks": 0.60,
+    "ulang_beruntun_maks": 4,
+    "konsonan_beruntun_maks": 4,
+    "min_panjang_cek_dominasi": 3,
+}
+
 # Kamus slang cadangan dari notebook jika berkas model belum disalin ke folder model/.
 DEFAULT_SLANG_DICT = {
     "gk": "tidak", "ga": "tidak", "gak": "tidak", "tdk": "tidak", "ngga": "tidak",
