@@ -1,3 +1,13 @@
+---
+title: Lima Loket Kesehatan
+emoji: 🏥
+colorFrom: green
+colorTo: blue
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # Lima Loket Triase — Visualisasi Klasifikasi Pertanyaan Layanan Kesehatan
 
 Aplikasi web interaktif untuk Projek Final NLP Kelompok 2 (UIN Alauddin Makassar) yang mengarahkan pertanyaan layanan kesehatan berbahasa Indonesia ke lima loket kategori memakai artefak model asli hasil notebook Kaggle.
