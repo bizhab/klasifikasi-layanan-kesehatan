@@ -1,0 +1,89 @@
+{
+  "model": "Logistic Regression + TF-IDF",
+  "total_uji": 1000,
+  "total_salah": 189,
+  "persen_salah": 18.9,
+  "catatan_sumber": "Diambil langsung dari output Sel 13 (Error Analysis) notebook projek-final-nlp (6).ipynb. Teks panjang berakhiran '...' berasal dari tampilan tabel pandas di notebook.",
+  "kasus": [
+    {
+      "indeks_uji": 4,
+      "teks": "Apa bedanya apoteker sama farmasi?",
+      "clean_text": "apa beda apoteker sama farmasi",
+      "label_benar": "Informasi Obat",
+      "label_prediksi": "Fasilitas Kesehatan",
+      "catatan": "Kata 'farmasi' dan 'apoteker' sering muncul bersamaan dengan pertanyaan tentang unit layanan/instalasi rumah sakit."
+    },
+    {
+      "indeks_uji": 12,
+      "teks": "sy hrs hubungi ke mana ya?jika obat yg sy pesa...",
+      "clean_text": "hrs hubung mana obat pesan apotek alodokter be...",
+      "label_benar": "Biaya Pengobatan",
+      "label_prediksi": "Informasi Obat",
+      "catatan": "Dominasi kata 'obat' dan 'apotek' menggeser konteks pertanyaan keluhan pembayaran/pesanan ke loket Informasi Obat."
+    },
+    {
+      "indeks_uji": 29,
+      "teks": "Sudah satu mingguan mau daftar enggak bisa bis...",
+      "clean_text": "satu minggu mau daftar enggak padahal diupdate...",
+      "label_prediksi": "Pendaftaran Pasien",
+      "label_benar": "Jadwal Dokter",
+      "catatan": "Kehadiran kata 'daftar' menjadi sinyal kuat ke Pendaftaran Pasien meski maksud pengguna terkait jadwal."
+    },
+    {
+      "indeks_uji": 39,
+      "teks": "banyak penjelasan yg bermanfaat, bisa jadi ruj...",
+      "clean_text": "banyak jelas manfaat jadi rujuk pergi periksa ...",
+      "label_benar": "Pendaftaran Pasien",
+      "label_prediksi": "Jadwal Dokter",
+      "catatan": "Kata 'periksa' dan 'rujuk' bertumpang tindih antara proses registrasi rujukan dan jadwal pemeriksaan dokter."
+    },
+    {
+      "indeks_uji": 40,
+      "teks": "kenapa semenjak diupdate aplikasinya kok saya ...",
+      "clean_text": "semenjak diupdate aplikasi tidak tebus obat vi...",
+      "label_benar": "Biaya Pengobatan",
+      "label_prediksi": "Informasi Obat",
+      "catatan": "Frasa 'tebus obat' sangat kuat berasosiasi dengan Informasi Obat meskipun konteks aslinya kendala biaya/transaksi."
+    },
+    {
+      "indeks_uji": 44,
+      "teks": "Sangat membantu proses administrasi perpindaha...",
+      "clean_text": "sangat bantu proses administrasi pindah faskes",
+      "label_benar": "Biaya Pengobatan",
+      "label_prediksi": "Pendaftaran Pasien",
+      "catatan": "Istilah 'administrasi' dan 'faskes' lebih sering muncul pada topik registrasi kepesertaan dibanding pembiayaan."
+    },
+    {
+      "indeks_uji": 53,
+      "teks": "Di update bukannya membantu tapi malah mempers...",
+      "clean_text": "update bukan bantu malah sulit gimana cara amb...",
+      "label_benar": "Fasilitas Kesehatan",
+      "label_prediksi": "Pendaftaran Pasien",
+      "catatan": "Keluhan penggunaan aplikasi secara umum memiliki kosakata yang mirip dengan kendala Pendaftaran Pasien."
+    },
+    {
+      "indeks_uji": 58,
+      "teks": "Kenapa tiba2 no antrian daftar ke RS hilang pa...",
+      "clean_text": "tiba no antri daftar rumah sakit hilang padaha...",
+      "label_benar": "Jadwal Dokter",
+      "label_prediksi": "Pendaftaran Pasien",
+      "catatan": "Kombinasi kata 'antri', 'daftar', dan 'rumah sakit' secara statistik sangat identik dengan Pendaftaran Pasien."
+    },
+    {
+      "indeks_uji": 59,
+      "teks": "Pukul 21.04 saya iseng nyoba aplikasi yang bar...",
+      "clean_text": "pukul iseng nyoba aplikasi baru instal umtuk c...",
+      "label_benar": "Jadwal Dokter",
+      "label_prediksi": "Biaya Pengobatan",
+      "catatan": "Kalimat naratif panjang dengan kata tidak baku ('umtuk', 'nyoba') membuat sinyal waktu dokter kalah oleh kata aplikasi/cek."
+    },
+    {
+      "indeks_uji": 62,
+      "teks": "Apk gk jelas, dh bikin akun dh lama sgala mace...",
+      "clean_text": "aplikasi tidak jelas dh bikin akun dh lama sga...",
+      "label_benar": "Fasilitas Kesehatan",
+      "label_prediksi": "Pendaftaran Pasien",
+      "catatan": "Keluhan tentang pembuatan 'akun' dan 'aplikasi' memiliki irisan besar dengan kategori Pendaftaran Pasien."
+    }
+  ]
+}

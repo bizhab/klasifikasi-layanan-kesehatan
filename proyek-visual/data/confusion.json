@@ -1,0 +1,50 @@
+{
+  "fitur": "TF-IDF",
+  "total_uji": 1000,
+  "uji_per_kelas": 200,
+  "kelas": [
+    "Biaya Pengobatan",
+    "Fasilitas Kesehatan",
+    "Informasi Obat",
+    "Jadwal Dokter",
+    "Pendaftaran Pasien"
+  ],
+  "matriks": {
+    "nb": {
+      "nama": "Naive Bayes + TF-IDF",
+      "accuracy": 0.734,
+      "macro_f1": 0.7264,
+      "nilai": [
+        [146, 3, 17, 16, 18],
+        [13, 92, 22, 13, 60],
+        [7, 4, 173, 7, 9],
+        [17, 5, 13, 138, 27],
+        [2, 6, 1, 6, 185]
+      ]
+    },
+    "svm": {
+      "nama": "SVM (LinearSVC) + TF-IDF",
+      "accuracy": 0.820,
+      "macro_f1": 0.8191,
+      "nilai": [
+        [160, 4, 15, 9, 12],
+        [10, 140, 10, 4, 36],
+        [10, 13, 167, 6, 4],
+        [8, 7, 6, 172, 7],
+        [2, 9, 4, 4, 181]
+      ]
+    },
+    "lr": {
+      "nama": "Logistic Regression + TF-IDF",
+      "accuracy": 0.811,
+      "macro_f1": 0.8099,
+      "nilai": [
+        [162, 4, 14, 6, 14],
+        [8, 137, 14, 7, 34],
+        [9, 13, 171, 4, 3],
+        [14, 8, 7, 158, 13],
+        [1, 10, 2, 4, 183]
+      ]
+    }
+  }
+}

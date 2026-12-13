@@ -1,0 +1,39 @@
+{
+  "dataset": {
+    "total": 5000,
+    "jumlah_kelas": 5,
+    "per_kelas": 1000,
+    "latih_asli": 4000,
+    "latih_penyeimbang": 50,
+    "latih_total": 4050,
+    "uji_total": 1000,
+    "uji_per_kelas": 200,
+    "kosakata_w2v": 2512,
+    "dimensi_w2v": 100,
+    "dimensi_tfidf": 5000
+  },
+  "terbaik": {
+    "fitur": "TF-IDF",
+    "algoritma": "SVM (LinearSVC)",
+    "accuracy": 0.820,
+    "macro_f1": 0.8191
+  },
+  "model_utama": {
+    "fitur": "TF-IDF",
+    "algoritma": "Logistic Regression",
+    "accuracy": 0.811,
+    "macro_f1": 0.8099,
+    "catatan": "Dipilih sebagai model utama karena menyediakan predict_proba untuk distribusi kepercayaan 5 loket."
+  },
+  "hasil": [
+    {"fitur": "BoW", "algoritma": "Naive Bayes", "accuracy": 0.747, "macro_f1": 0.7406},
+    {"fitur": "BoW", "algoritma": "SVM (LinearSVC)", "accuracy": 0.805, "macro_f1": 0.8045},
+    {"fitur": "BoW", "algoritma": "Logistic Regression", "accuracy": 0.818, "macro_f1": 0.8173},
+    {"fitur": "TF-IDF", "algoritma": "Naive Bayes", "accuracy": 0.734, "macro_f1": 0.7264},
+    {"fitur": "TF-IDF", "algoritma": "SVM (LinearSVC)", "accuracy": 0.820, "macro_f1": 0.8191},
+    {"fitur": "TF-IDF", "algoritma": "Logistic Regression", "accuracy": 0.811, "macro_f1": 0.8099},
+    {"fitur": "Word2Vec", "algoritma": "Naive Bayes", "accuracy": 0.621, "macro_f1": 0.6000},
+    {"fitur": "Word2Vec", "algoritma": "SVM (LinearSVC)", "accuracy": 0.742, "macro_f1": 0.7389},
+    {"fitur": "Word2Vec", "algoritma": "Logistic Regression", "accuracy": 0.738, "macro_f1": 0.7361}
+  ]
+}

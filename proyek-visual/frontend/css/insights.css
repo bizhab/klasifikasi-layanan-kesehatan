@@ -1,0 +1,70 @@
+/* Gaya bagian wawasan: preprocessing ringkas, angka besar akurasi, matriks, kartu salah, PCA */
+.section-split { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1.5rem; }
+.section-split .section-head { margin-bottom: 0; }
+.segmented { display: inline-flex; flex-wrap: wrap; gap: 0.4rem; }
+.seg-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+/* Preprocessing ringkas */
+.token-summary { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; min-height: 2.5rem; }
+.token-pill {
+  padding: 0.32rem 0.75rem; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 0.88rem;
+}
+.pipeline-list { display: grid; grid-template-columns: 1fr; gap: 0.65rem; }
+@media (min-width: 720px) { .pipeline-list { grid-template-columns: repeat(2, 1fr); } }
+.pipe-step { padding: 0.75rem 0.9rem; border-radius: var(--radius-sm); background: var(--bg-inset); }
+.pipe-step-head { font-weight: 700; font-size: 0.88rem; margin-bottom: 0.25rem; }
+.pipe-desc { margin: 0 0 0.35rem; font-size: 0.8rem; color: var(--text-muted); }
+.pipe-out { margin: 0; font-size: 0.85rem; font-weight: 600; word-break: break-word; }
+
+/* Papan skor asimetris: angka besar + grafik perbandingan */
+.score-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; align-items: start; }
+@media (min-width: 880px) { .score-grid { grid-template-columns: 0.85fr 1.35fr; } }
+.hero-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
+.stat-tile { padding: 1rem; border-radius: var(--radius-md); background: var(--bg-inset); }
+.stat-tile.wide { grid-column: 1 / -1; background: var(--accent-soft); }
+.stat-big {
+  margin: 0; font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.05; font-variant-numeric: tabular-nums;
+}
+.stat-tile.wide .stat-big { color: var(--accent); }
+.stat-label { margin: 0.3rem 0 0; font-size: 0.84rem; color: var(--text-muted); font-weight: 600; }
+
+.metrics-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+@media (min-width: 680px) { .metrics-grid { grid-template-columns: repeat(3, 1fr); } }
+.metric-group { padding: 0.9rem; border-radius: var(--radius-md); background: var(--bg-inset); }
+.metric-group h4 { margin: 0 0 0.75rem; font-family: var(--font-display); font-size: 0.98rem; }
+.metric-bar-item { margin-bottom: 0.65rem; }
+.metric-bar-item:last-child { margin-bottom: 0; }
+.metric-row-top { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.25rem; gap: 0.35rem; font-variant-numeric: tabular-nums; }
+.metric-track { height: 9px; border-radius: 999px; background: var(--bg-surface); overflow: hidden; }
+.metric-fill { height: 100%; border-radius: 999px; background: var(--text-muted); transition: width 0.45s ease; }
+.metric-fill.best { background: var(--accent); }
+
+/* Confusion matrix dengan scroll internal bila layar sangat sempit */
+.cm-layout { display: grid; grid-template-columns: 1fr; gap: 1.25rem; align-items: start; }
+@media (min-width: 900px) { .cm-layout { grid-template-columns: 1.35fr 1fr; } }
+.cm-scroll-wrap { width: 100%; overflow-x: auto; }
+.cm-table { width: 100%; min-width: 310px; border-collapse: collapse; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+.cm-table th, .cm-table td { border: 1px solid var(--border); text-align: center; padding: 0.45rem 0.25rem; }
+.cm-table th { background: var(--bg-inset); }
+.cm-col-head { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; font-size: 0.72rem; }
+.cm-row-btn {
+  width: 100%; border: none; background: transparent; color: inherit; font: inherit;
+  font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 0.35rem; padding: 0.15rem 0.25rem;
+}
+.cm-row-active { outline: 2px solid var(--accent); outline-offset: -2px; }
+.cm-explain { padding: 1rem 1.1rem; border-radius: var(--radius-md); background: var(--bg-inset); }
+.cm-explain h4 { margin: 0 0 0.4rem; font-family: var(--font-display); font-size: 1rem; }
+.cm-explain p { margin: 0 0 0.75rem; font-size: 0.9rem; }
+.cm-breakdown { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.84rem; }
+.cm-breakdown li { display: flex; justify-content: space-between; }
+
+/* Kartu kasus salah */
+.errors-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+@media (min-width: 720px) { .errors-grid { grid-template-columns: repeat(2, 1fr); } }
+.error-card { padding: 1rem 1.1rem; border-radius: var(--radius-md); background: var(--bg-inset); display: flex; flex-direction: column; gap: 0.55rem; }
+.error-quote { margin: 0; font-size: 0.94rem; font-weight: 600; }
+.error-labels { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+
+.pca-svg { width: 100%; max-width: 680px; height: auto; display: block; margin-inline: auto; border-radius: var(--radius-md); background: var(--bg-inset); }

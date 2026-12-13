@@ -1,0 +1,22 @@
+# Virtual environment & cache Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Variabel lingkungan, kredensial, & log sistem
+.env
+.env.*
+*.key
+*.pem
+*.log
+
+# Berkas lokal editor, OS, & agent
+.agents/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+prompt.md

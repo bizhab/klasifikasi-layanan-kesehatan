@@ -1,0 +1,22 @@
+# Daftar pustaka proyek-visual (diselaraskan dengan lingkungan Kaggle notebook)
+#
+# Cara mengecek versi persis yang terpasang di notebook Kaggle kamu:
+# Jalankan sel berikut di Kaggle sebelum menyalin file .joblib:
+#   !pip show scikit-learn gensim Sastrawi joblib numpy pandas
+# atau di Python:
+#   import sklearn, gensim, joblib, numpy, pandas
+#   print(sklearn.__version__, gensim.__version__, joblib.__version__, numpy.__version__, pandas.__version__)
+#
+# Pastikan versi scikit-learn, numpy, dan gensim lokal sama atau kompatibel
+# agar pemuatan model_klasifikasi_kesehatan.joblib berjalan mulus.
+
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+joblib==1.4.2
+numpy==2.0.2
+scipy==1.14.1
+pandas==2.2.3
+scikit-learn==1.6.1
+gensim==4.4.0
+Sastrawi==1.0.1
