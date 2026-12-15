@@ -55,7 +55,7 @@ function tampilPeringatan(alasan) {
 
 function tampilHasil({ kategori, probabilitas }) {
   const p = probabilitas[kategori];
-  const sumber = modeDemo ? 'mode demo' : 'Logistic Regression + TF-IDF';
+  const sumber = modeDemo ? 'mode demo' : 'IndoBERT';
   $('hasil').className = 'hasil';
   $('hasil').innerHTML = `Menuju loket <b>${aman(kategori)}</b>${p ? ` (${(p * 100).toFixed(0)}%)` : ''} <small class="model-utama">· ${sumber}</small>`;
 }

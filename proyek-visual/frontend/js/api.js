@@ -37,15 +37,15 @@ function petakanTahap(data) {
 
   if (data.vektor) {
     hasil.push({
-      nama: 'Vektorisasi TF-IDF',
-      hasil: `${data.vektor.fitur_aktif} fitur aktif dari ${data.vektor.jumlah_fitur}`,
+      nama: data.vektor.metode || 'Vektorisasi TF-IDF',
+      hasil: `${data.vektor.fitur_aktif} token aktif dari ${data.vektor.jumlah_fitur}`,
       chip: data.vektor.istilah_teratas || [],
     });
   }
   if (data.klasifikasi) {
     const p = data.klasifikasi.probabilitas?.[data.klasifikasi.kategori];
     const persen = p != null ? ` (${(Number(p) * 100).toFixed(0)}%)` : '';
-    hasil.push({ nama: 'Klasifikasi Logistic Regression', hasil: `${data.klasifikasi.kategori}${persen}` });
+    hasil.push({ nama: `Klasifikasi ${data.klasifikasi.model || 'model'}`, hasil: `${data.klasifikasi.kategori}${persen}` });
   }
   return hasil;
 }

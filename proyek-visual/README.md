@@ -28,9 +28,7 @@ Antarmuka versi sebelumnya disimpan utuh di `frontend-lama/` sebagai cadangan.
 
 ## Cara Menjalankan
 
-1. Salin dua file model asli dari Kaggle (`/kaggle/working`) ke folder `proyek-visual/model/`:
-   - `model_klasifikasi_kesehatan.joblib`
-   - `word2vec_kesehatan.model`
+1. Pastikan folder model berisi `model_indobert_kesehatan/` dan `label_encoder_kesehatan.joblib`.
 2. Pasang dependensi dan jalankan server dari dalam folder `proyek-visual/`:
 
 ```bash
@@ -38,7 +36,7 @@ pip install -r requirements.txt
 uvicorn backend.main:app --reload
 ```
 
-3. Buka browser ke `http://localhost:8000`.
+3. Buka browser ke `http://localhost:8000`. Endpoint `http://localhost:8000/api/health` menunjukkan status model.
 
 ## Alur Sistem (Satu Paragraf)
 

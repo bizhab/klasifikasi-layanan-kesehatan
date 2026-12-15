@@ -46,14 +46,14 @@ def _cek_acak(teks: str) -> bool:
     return False
 
 
-def validasi_teks(teks: str, tokens: list[str], vocab: dict[str, int]) -> tuple[bool, str | None]:
+def validasi_teks(teks: str, tokens: list[str], vocab: dict[str, int] | None = None) -> tuple[bool, str | None]:
     """Mengembalikan (valid, alasan) tanpa pernah memakai confidence rendah sebagai penentu."""
     if _cek_acak(teks):
         return False, "tidak_bermakna"
 
-    # Menghitung berapa token hasil stemming yang benar-benar dikenal kosakata TF-IDF.
-    kenal = sum(1 for token in tokens if token in vocab)
-    if kenal == 0:
+    # Pemeriksaan kosakata hanya dipakai pipeline TF-IDF lama; IndoBERT memakai subword.
+    kenal = sum(1 for token in tokens if token in vocab) if vocab is not None else len(tokens)
+    if not kenal:
         return False, "tidak_dikenali"
 
     return True, None

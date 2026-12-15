@@ -7,8 +7,8 @@ MODEL_DIR = BASE_DIR / "model"
 DATA_DIR = BASE_DIR / "data"
 FRONTEND_DIR = BASE_DIR / "frontend"
 
-JOBLIB_PATH = MODEL_DIR / "model_klasifikasi_kesehatan.joblib"
-W2V_PATH = MODEL_DIR / "word2vec_kesehatan.model"
+INDOBERT_DIR = MODEL_DIR / "model_indobert_kesehatan"
+LABEL_ENCODER_PATH = MODEL_DIR / "label_encoder_kesehatan.joblib"
 
 # Urutan nama kelas sesuai confusion matrix pada notebook asli.
 KATEGORI_LAYANAN = [

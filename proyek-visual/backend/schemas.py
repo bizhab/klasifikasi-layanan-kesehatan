@@ -35,10 +35,11 @@ class IstilahBobot(BaseModel):
 
 
 class VektorInfo(BaseModel):
-    """Ringkasan vektor TF-IDF beserta maksimal 8 istilah berbobot tertinggi."""
+    """Ringkasan representasi teks yang dipakai model."""
     jumlah_fitur: int
     fitur_aktif: int
     istilah_teratas: list[IstilahBobot]
+    metode: str = "TF-IDF"
 
 
 class KlasifikasiInfo(BaseModel):
